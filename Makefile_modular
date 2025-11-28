@@ -1,0 +1,57 @@
+# Makefile for Modular SHA3-256 Keccak Implementation
+# Compiles all modular components separately
+
+CC = gcc
+CFLAGS = -Wall -Wextra -O2 -std=c99
+LDFLAGS = 
+
+# Object files for modular implementation
+OBJS_MODULAR = keccak_types.o seed_generator.o randomization.o theta.o rho_pi.o chi.o iota.o sha3_keccak_modular.o
+
+# Targets
+all: demo_modular test_modular
+
+# Modular implementation
+demo_modular: demo_modular.o $(OBJS_MODULAR)
+	$(CC) $(CFLAGS) -o demo_modular demo_modular.o $(OBJS_MODULAR) $(LDFLAGS)
+
+test_modular: test_modular.o $(OBJS_MODULAR)
+	$(CC) $(CFLAGS) -o test_modular test_modular.o $(OBJS_MODULAR) $(LDFLAGS)
+
+# Individual object files
+keccak_types.o: keccak_types.c keccak_types.h
+	$(CC) $(CFLAGS) -c keccak_types.c
+
+seed_generator.o: seed_generator.c seed_generator.h
+	$(CC) $(CFLAGS) -c seed_generator.c
+
+randomization.o: randomization.c randomization.h keccak_types.h
+	$(CC) $(CFLAGS) -c randomization.c
+
+theta.o: theta.c theta.h keccak_types.h
+	$(CC) $(CFLAGS) -c theta.c
+
+rho_pi.o: rho_pi.c rho_pi.h keccak_types.h
+	$(CC) $(CFLAGS) -c rho_pi.c
+
+chi.o: chi.c chi.h keccak_types.h
+	$(CC) $(CFLAGS) -c chi.c
+
+iota.o: iota.c iota.h keccak_types.h
+	$(CC) $(CFLAGS) -c iota.c
+
+sha3_keccak_modular.o: sha3_keccak_modular.c sha3_keccak_modular.h keccak_types.h seed_generator.h randomization.h theta.h rho_pi.h chi.h iota.h
+	$(CC) $(CFLAGS) -c sha3_keccak_modular.c
+
+demo_modular.o: demo_modular.c sha3_keccak_modular.h
+	$(CC) $(CFLAGS) -c demo_modular.c
+
+test_modular.o: test_modular.c sha3_keccak_modular.h
+	$(CC) $(CFLAGS) -c test_modular.c
+
+# Clean
+clean:
+	rm -f *.o demo_modular test_modular demo_modular.exe test_modular.exe
+
+# Phony targets
+.PHONY: all clean

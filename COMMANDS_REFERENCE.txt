@@ -1,0 +1,579 @@
+===============================================================================
+                    KECCAK VARIANT - COMMAND REFERENCE
+                         Complete Build & Run Guide
+===============================================================================
+
+TABLE OF CONTENTS
+-----------------
+1. Core Library Commands (keccak_variant_core/)
+2. Main Directory Programs
+3. Test Programs
+4. Flask Visualization Server
+5. Common Workflows
+6. Troubleshooting Commands
+
+
+===============================================================================
+1. CORE LIBRARY COMMANDS (keccak_variant_core/)
+===============================================================================
+
+Navigate to Core Library:
+-------------------------
+cd d:\Internship\codes\keccak\keccak\keccak_variant_core
+
+Build Static Library:
+---------------------
+make clean
+make
+
+Run Example Program:
+-------------------
+.\example.exe "Your Message Here"
+.\example.exe "Hello World"
+.\example.exe "Test 123"
+
+Run Collision Test:
+------------------
+.\test_collision.exe
+
+
+===============================================================================
+2. MAIN DIRECTORY PROGRAMS
+===============================================================================
+
+Navigate to Main Directory:
+---------------------------
+cd d:\Internship\codes\keccak\keccak
+
+
+A) TRACE PROGRAM (Detailed Visualization)
+------------------------------------------
+
+Compile:
+--------
+gcc -O2 -Wall -o trace_detailed.exe trace_detailed.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Run with Custom Message:
+------------------------
+.\trace_detailed.exe "Your Message Here"
+.\trace_detailed.exe "Jisan Gain"
+.\trace_detailed.exe "Chowdhury Hasibur Rahaman"
+
+Save Output to File:
+-------------------
+.\trace_detailed.exe "Your Message" > output_trace.txt
+.\trace_detailed.exe "Jisan Gain" > trace_jisan.txt
+.\trace_detailed.exe "Test" > trace_test.txt 2>&1
+
+View Output File:
+----------------
+cat output_trace.txt
+Get-Content output_trace.txt
+notepad output_trace.txt
+
+
+B) DEMO PROGRAMS
+----------------
+
+Compile Modular Demo:
+---------------------
+gcc -O2 -Wall -o demo_modular.exe demo_modular.c sha3_keccak_modular.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Run Modular Demo:
+----------------
+.\demo_modular.exe
+
+Compile Randomized Demo:
+-----------------------
+gcc -O2 -Wall -o demo_randomized.exe demo_randomized.c sha3_keccak_complete.c seed_generator.c -lbcrypt
+
+Run Randomized Demo:
+-------------------
+.\demo_randomized.exe
+
+Using Makefile (Easier):
+-----------------------
+make demo_modular
+.\demo_modular.exe
+
+make demo_randomized
+.\demo_randomized.exe
+
+
+===============================================================================
+3. TEST PROGRAMS
+===============================================================================
+
+A) DETERMINISM TEST (Most Important)
+------------------------------------
+
+Compile:
+--------
+gcc -O2 -Wall -o test_determinism.exe test_determinism.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Run:
+----
+.\test_determinism.exe
+
+Expected Output:
+---------------
+All 7 tests should PASS:
+✓ Test 1: Empty string determinism
+✓ Test 2: Short message determinism
+✓ Test 3: Medium message determinism
+✓ Test 4: Long message determinism
+✓ Test 5: Binary data determinism
+✓ Test 6: Special characters determinism
+✓ Test 7: Large message determinism
+
+
+B) COMPREHENSIVE TEST
+---------------------
+
+Compile:
+--------
+gcc -O2 -Wall -o test_comprehensive.exe test_comprehensive.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Run:
+----
+.\test_comprehensive.exe
+
+
+C) KECCAK-F VARIANT TEST
+------------------------
+
+Compile:
+--------
+gcc -O2 -Wall -o test_keccak_f_variant.exe test_keccak_f_variant.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Run:
+----
+.\test_keccak_f_variant.exe
+
+
+D) VARIANT SELECTION TEST
+-------------------------
+
+Compile:
+--------
+gcc -O2 -Wall -o test_variant_selection.exe test_variant_selection.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Run:
+----
+.\test_variant_selection.exe
+
+
+E) BUILD ALL TESTS USING MAKEFILE
+---------------------------------
+
+Clean All:
+----------
+make clean
+
+Build All:
+----------
+make all
+
+Build Specific Test:
+-------------------
+make test_determinism
+make test_comprehensive
+make test_keccak_f_variant
+make test_variant_selection
+
+Run All Tests:
+-------------
+.\test_determinism.exe
+.\test_comprehensive.exe
+.\test_keccak_f_variant.exe
+.\test_variant_selection.exe
+
+
+===============================================================================
+4. FLASK VISUALIZATION SERVER
+===============================================================================
+
+Navigate to Directory:
+---------------------
+cd d:\Internship\codes\keccak\keccak
+
+Install Dependencies (First Time Only):
+---------------------------------------
+pip install -r requirements.txt
+
+Required Packages:
+-----------------
+- Flask
+- flask-cors
+
+Start Server:
+------------
+python app.py
+
+Server Information:
+------------------
+URL: http://127.0.0.1:5001
+Browser: Opens automatically or visit URL manually
+
+Stop Server:
+-----------
+Press Ctrl+C in the terminal
+
+Run in Background:
+-----------------
+Start-Process python -ArgumentList "app.py" -WindowStyle Hidden
+
+Check if Server is Running:
+--------------------------
+curl http://127.0.0.1:5001
+
+
+===============================================================================
+5. COMMON WORKFLOWS
+===============================================================================
+
+WORKFLOW 1: Complete Build from Scratch
+----------------------------------------
+cd d:\Internship\codes\keccak\keccak
+
+# Clean everything
+make clean
+cd keccak_variant_core; make clean; cd ..
+
+# Build core library
+cd keccak_variant_core
+make
+cd ..
+
+# Build main programs
+make all
+
+# Run tests
+.\test_determinism.exe
+.\test_comprehensive.exe
+
+
+WORKFLOW 2: Test a Single Message
+----------------------------------
+cd d:\Internship\codes\keccak\keccak
+
+# Compile trace program (if not already compiled)
+gcc -O2 -Wall -o trace_detailed.exe trace_detailed.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+# Run with your message
+.\trace_detailed.exe "Your Message Here" > trace_output.txt
+
+# View the output
+cat trace_output.txt
+
+
+WORKFLOW 3: Test Multiple Messages
+-----------------------------------
+cd d:\Internship\codes\keccak\keccak
+
+# Test different messages
+.\trace_detailed.exe "Message 1" > trace1.txt
+.\trace_detailed.exe "Message 2" > trace2.txt
+.\trace_detailed.exe "Message 3" > trace3.txt
+
+# Compare outputs
+cat trace1.txt
+cat trace2.txt
+cat trace3.txt
+
+
+WORKFLOW 4: Use Core Library in Your Own Program
+-------------------------------------------------
+cd d:\Internship\codes\keccak\keccak\keccak_variant_core
+
+# Create your program (e.g., my_program.c)
+# Include: #include "keccak_f_variant.h"
+
+# Compile with static library
+gcc -O2 -Wall -o my_program.exe my_program.c libkeccak_variant.a -lbcrypt
+
+# Or compile with source files
+gcc -O2 -Wall -o my_program.exe my_program.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+# Run your program
+.\my_program.exe
+
+
+WORKFLOW 5: Quick Determinism Check
+------------------------------------
+cd d:\Internship\codes\keccak\keccak
+
+# Run determinism test
+.\test_determinism.exe
+
+# If all tests pass (7/7), everything is working correctly
+# If any test fails, there's a bug that needs fixing
+
+
+WORKFLOW 6: Generate Documentation Trace
+-----------------------------------------
+cd d:\Internship\codes\keccak\keccak
+
+# Generate trace for a specific message
+.\trace_detailed.exe "Documentation Example" > doc_trace.txt
+
+# The file will contain:
+# - SHA-256 seed generation
+# - PRNG initialization
+# - All 24 rounds with variant selection
+# - Final hash output
+
+
+===============================================================================
+6. TROUBLESHOOTING COMMANDS
+===============================================================================
+
+Check if Executable Exists:
+--------------------------
+Test-Path ".\trace_detailed.exe"
+Test-Path ".\test_determinism.exe"
+
+List All Executables:
+--------------------
+Get-ChildItem -Filter *.exe
+dir *.exe
+
+Check Compilation Errors:
+------------------------
+# Add -v flag for verbose output
+gcc -v -O2 -Wall -o trace_detailed.exe trace_detailed.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Compile with Debug Symbols:
+--------------------------
+gcc -g -O0 -Wall -o trace_detailed.exe trace_detailed.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Check Library Dependencies:
+--------------------------
+# For Windows, check if bcrypt.dll is available
+where bcrypt.dll
+
+Verify Python Installation:
+--------------------------
+python --version
+pip --version
+
+Check Flask Installation:
+------------------------
+pip show flask
+pip show flask-cors
+
+Reinstall Flask if Needed:
+-------------------------
+pip uninstall flask flask-cors
+pip install flask flask-cors
+
+Test if Port 5001 is Available:
+-------------------------------
+netstat -an | Select-String "5001"
+
+Kill Process on Port 5001:
+-------------------------
+# Find process ID
+Get-NetTCPConnection -LocalPort 5001
+
+# Kill process (replace <PID> with actual process ID)
+Stop-Process -Id <PID> -Force
+
+File Permissions Issue:
+----------------------
+# Run PowerShell as Administrator if needed
+# Check file permissions
+icacls trace_detailed.exe
+
+Clean and Rebuild Everything:
+-----------------------------
+# Remove all executables
+Remove-Item *.exe
+
+# Remove all object files
+Remove-Item *.o
+
+# Rebuild using Makefile
+make clean
+make all
+
+
+===============================================================================
+7. ADVANCED COMMANDS
+===============================================================================
+
+Batch Process Multiple Messages:
+--------------------------------
+# Create a list of messages
+$messages = @("Message1", "Message2", "Message3")
+
+# Process each message
+foreach ($msg in $messages) {
+    $filename = "trace_" + ($msg -replace " ", "_") + ".txt"
+    .\trace_detailed.exe $msg > $filename
+    Write-Host "Generated: $filename"
+}
+
+
+Compare Two Trace Outputs:
+--------------------------
+# Generate two traces
+.\trace_detailed.exe "Test1" > trace1.txt
+.\trace_detailed.exe "Test2" > trace2.txt
+
+# Compare files
+Compare-Object (Get-Content trace1.txt) (Get-Content trace2.txt)
+
+
+Automated Testing Script:
+-------------------------
+# Run all tests and save results
+.\test_determinism.exe > test_results_determinism.txt 2>&1
+.\test_comprehensive.exe > test_results_comprehensive.txt 2>&1
+.\test_keccak_f_variant.exe > test_results_keccak.txt 2>&1
+.\test_variant_selection.exe > test_results_variant.txt 2>&1
+
+Write-Host "All test results saved!"
+
+
+Search for Specific Pattern in Trace:
+-------------------------------------
+# Search for "theta" in trace output
+.\trace_detailed.exe "Test" | Select-String "theta"
+
+# Search for "PRNG" in trace file
+Select-String "PRNG" trace_output.txt
+
+# Count occurrences
+(Select-String "Round" trace_output.txt).Count
+
+
+Benchmark Performance:
+---------------------
+# Time the execution
+Measure-Command { .\trace_detailed.exe "Test Message" > $null }
+
+# Run multiple times and average
+1..10 | ForEach-Object {
+    (Measure-Command { .\trace_detailed.exe "Test" > $null }).TotalMilliseconds
+} | Measure-Object -Average
+
+
+===============================================================================
+8. QUICK REFERENCE CARD
+===============================================================================
+
+MOST USED COMMANDS:
+-------------------
+
+1. Test everything works:
+   .\test_determinism.exe
+
+2. Generate trace for message:
+   .\trace_detailed.exe "Your Message" > output.txt
+
+3. View trace output:
+   cat output.txt
+
+4. Start web visualization:
+   python app.py
+
+5. Build core library:
+   cd keccak_variant_core; make; cd ..
+
+6. Clean and rebuild all:
+   make clean; make all
+
+7. Run all tests:
+   .\test_determinism.exe
+   .\test_comprehensive.exe
+   .\test_keccak_f_variant.exe
+
+
+COMPILATION SHORTCUTS:
+---------------------
+
+Trace Program:
+gcc -O2 -Wall -o trace_detailed.exe trace_detailed.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Test Determinism:
+gcc -O2 -Wall -o test_determinism.exe test_determinism.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+Demo Modular:
+gcc -O2 -Wall -o demo_modular.exe demo_modular.c sha3_keccak_modular.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+
+===============================================================================
+9. EXAMPLE SESSIONS
+===============================================================================
+
+SESSION 1: First-Time Setup
+----------------------------
+cd d:\Internship\codes\keccak\keccak
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Build core library
+cd keccak_variant_core
+make
+cd ..
+
+# Build all programs
+make all
+
+# Run tests
+.\test_determinism.exe
+
+# Generate first trace
+.\trace_detailed.exe "Hello World" > trace_hello.txt
+
+# View output
+cat trace_hello.txt
+
+
+SESSION 2: Daily Usage
+-----------------------
+cd d:\Internship\codes\keccak\keccak
+
+# Test a message
+.\trace_detailed.exe "Today's Message" > trace_today.txt
+
+# Check determinism
+.\test_determinism.exe
+
+# Start visualization if needed
+python app.py
+
+
+SESSION 3: Development/Debugging
+---------------------------------
+cd d:\Internship\codes\keccak\keccak
+
+# Rebuild with debug symbols
+gcc -g -O0 -Wall -o trace_detailed.exe trace_detailed.c keccak_f_variant.c seed_generator.c theta.c rho_pi.c chi.c iota.c variant_wrappers.c keccak_types.c randomization.c -lbcrypt
+
+# Run with specific input
+.\trace_detailed.exe "Debug Test" > debug_trace.txt
+
+# Check for specific patterns
+Select-String "ERROR" debug_trace.txt
+Select-String "WARNING" debug_trace.txt
+
+
+===============================================================================
+NOTES:
+------
+- All executables are in: d:\Internship\codes\keccak\keccak\
+- Core library is in: d:\Internship\codes\keccak\keccak\keccak_variant_core\
+- Web server runs on: http://127.0.0.1:5001
+- Trace outputs can be large (30-40 KB for detailed traces)
+- Always run test_determinism.exe after making changes
+- Use > to redirect output to file, 2>&1 to include stderr
+
+===============================================================================
+For more information, see:
+- README.md (main directory)
+- keccak_variant_core/README.md (core library)
+- keccak_variant_core/QUICK_START.md (quick start guide)
+===============================================================================
